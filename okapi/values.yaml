@@ -22,8 +22,9 @@ replicaCount: 3
 clustered:
   enabled: false
 
-# -- Specifies whether Okapi is deployed in cluster or dev mode
-
+# -- Specifies whether Okapi is deployed in cluster or dev mode.
+# Passed as the first argument and also written into okapi-config.json as "mode",
+# unless secret.mode is set. Okapi >= 6.3.0 only honours the value in the file.
 mode: cluster
 
 javaOptions: -Djava.awt.headless=true -Dlog4j.configurationFile=/etc/log4j2.xml -Dhost=$(POD_IP) -Dnodename=$(POD_NAME) -Dhazelcast.logging.type=log4j -Dhazelcast.shutdownhook.policy=GRACEFUL -Dhazelcast.graceful.shutdown.max.wait=300 -Dlog4j2.formatMsgNoLookups=true

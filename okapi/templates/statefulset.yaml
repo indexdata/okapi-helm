@@ -41,14 +41,17 @@ spec:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          # Okapi >= 6.3.0 stops parsing arguments at -conf, so -conf must be last.
+          # It also ignores the positional mode when -conf is given; the mode is
+          # therefore written into okapi-config.json as well (see secret.yaml).
           args:
             - {{ .Values.mode }}
-            - "-conf"
-            - /etc/okapi-config.json
             - "-hazelcast-config-file"
             - /etc/hazelcast.xml
             - "-cluster-host"
             - $(POD_IP)
+            - "-conf"
+            - /etc/okapi-config.json
           env:
             - name: POD_IP
               valueFrom:
