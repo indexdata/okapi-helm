@@ -20,6 +20,7 @@ This helm chart deploys Okapi to a kubernetes cluster and is offered by Index Da
 | 0.1.18 | 6.2.5 |
 | 0.1.19 | 6.2.8 |
 | 0.1.20 | 6.2.8 |
+| 0.1.21 | 8.0.0 |
 
 The helm chart creates the following Kubernetes Objects:
 
